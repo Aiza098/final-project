@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Smart Education</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="login.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<header class="navbar">
+  <a class="logo" href="home.html"><i class="fas fa-graduation-cap"></i><span>Smart Education</span></a>
+  <nav aria-label="Main navigation">
+    <a href="login.html" class="active nav-auth-btn">Login</a>
+  </nav>
+</header>
+<main class="auth-wrap">
+  <section class="auth-card">
+    <h1>Login</h1>
+    <p class="auth-sub">Enter your details to continue to Home.</p>
+
+    <form id="loginForm">
+      <div class="auth-field">
+        <label for="loginName">Name</label>
+        <input type="text" id="loginName" placeholder="Enter your name" required>
+      </div>
+      <div class="auth-field">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" placeholder="Enter your email" required>
+      </div>
+      <div class="auth-field">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+      </div>
+      <button type="submit" class="auth-btn">Login</button>
+    </form>
+
+    <p class="auth-status" id="authStatus" aria-live="polite"></p>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-content">
+    <div>
+      <h3><i class="fas fa-graduation-cap"></i> Smart Education</h3>
+      <p>Courses, study materials, quizzes and<br>progress tracking in one place.</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <a href="login.html">Login</a>
+      <a href="home.html">Home</a>
+    </div>
+    <div>
+      <h3>Project</h3>
+      <a href="home.html#about">About</a>
+      <a href="home.html#faq">Common Questions</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Smart Education. College final project by a team of 6.</p>
+    <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Top ↑</button>
+  </div>
+</footer>
+<script>
+  (function () {
+    const PROFILE_KEY = "smartEducationStudentProfile";
+    const AUTH_KEY = "smartEducationAuthUser";
+    const form = document.getElementById("loginForm");
+    const statusEl = document.getElementById("authStatus");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("loginName").value.trim();
+      const email = document.getElementById("loginEmail").value.trim();
+      localStorage.setItem(AUTH_KEY, JSON.stringify({ name: name, email: email, loggedIn: true }));
+
+      const existing = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(Object.assign({}, existing, {
+        name: name || existing.name || "",
+        email: email
+      })));
+
+      statusEl.textContent = "Redirecting to Home...";
+      window.location.href = "home.html";
+    });
+  })();
+</script>
+</body>
+</html>

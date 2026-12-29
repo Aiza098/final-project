@@ -407,3 +407,41 @@ nav a.active {
     .learning-card { padding: 18px; }
     .chart { gap: 6px; }
 }
+
+nav a.nav-auth-btn {
+    background: #7C3AED;
+    color: #FFFFFF;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+nav a.nav-auth-btn:hover,
+nav a.nav-auth-btn.active {
+    background: #6D28D9;
+    color: #FFFFFF;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+nav a.nav-auth-btn,
+.navbar nav a.nav-auth-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    background: #7C3AED;
+    color: #FFFFFF;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-weight: 600;
+}

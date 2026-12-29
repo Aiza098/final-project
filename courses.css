@@ -65,3 +65,41 @@ body { margin:0; font-family:"Poppins", system-ui, sans-serif; background:var(--
 .navbar nav a { text-decoration: none; color: #334155; font-size: 14px; font-weight: 500; padding: 0; background: transparent; border-radius: 0; }
 .navbar nav a:hover, .navbar nav a.active { color: #7C3AED; background: transparent; }
 @media (max-width: 600px) { .navbar { justify-content: center; } .navbar nav { justify-content: center; gap: 14px; } }
+
+.navbar nav a.nav-auth-btn {
+    background: #7C3AED;
+    color: #FFFFFF;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+.navbar nav a.nav-auth-btn:hover,
+.navbar nav a.nav-auth-btn.active {
+    background: #6D28D9;
+    color: #FFFFFF;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+nav a.nav-auth-btn,
+.navbar nav a.nav-auth-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    background: #7C3AED;
+    color: #FFFFFF;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-weight: 600;
+}
