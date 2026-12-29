@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quizzes | Smart Education</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="quiz.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header class="navbar">
+  <a class="logo" href="index.html"><i class="fas fa-graduation-cap"></i><span>Smart Education</span></a>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="courses.html">Courses</a>
+    <a href="materials.html">Materials</a>
+    <a href="quiz.html" class="active">Quizzes</a>
+    <a href="progress.html">Progress</a>
+  </nav>
+</header>
+
+  <main class="quiz-container">
+    <section id="startPage" class="quiz-box">
+      <h1>Choose a Subject Quiz</h1>
+      <p>Select your subject and test your understanding with topic-specific questions.</p>
+      <div style="margin:18px 0;">
+        <label for="subjectSelect" style="font-weight:600;color:#1e3a8a;display:block;margin-bottom:8px;">Subject</label>
+        <select id="subjectSelect" style="width:100%;padding:12px;border-radius:8px;border:1px solid #cbd5e1;font:inherit;">
+          <option value="Web Dev">Web Development (HTML/CSS/JS)</option>
+          <option value="Data Science">Python for Data Science</option>
+          <option value="AI & ML">Machine Learning Essentials</option>
+          <option value="Design">UI/UX Design Principles</option>
+          <option value="Programming">Problem Solving in C++</option>
+        </select>
+      </div>
+      <div class="quiz-info">
+        <p><strong>Questions:</strong> 4</p>
+        <p><strong>Time Limit:</strong> 60 Seconds</p>
+      </div>
+      <button class="quiz-button" type="button" onclick="startQuiz()">Start Quiz</button>
+    </section>
+
+    <section id="quizPage" class="quiz-box hide" aria-live="polite">
+      <div class="quiz-top"><p id="questionNumber">Question 1 of 4</p><p id="timer">Time: 60 sec</p></div>
+      <div class="quiz-progress"><div id="progressBar"></div></div>
+      <h2 id="questionText"></h2>
+      <div id="options"></div>
+      <div class="quiz-button-group">
+        <button class="quiz-button secondary-button" id="previousButton" type="button" onclick="previousQuestion()">Previous</button>
+        <button class="quiz-button" type="button" onclick="nextQuestion()">Next</button>
+        <button class="quiz-button submit-button" type="button" onclick="submitQuiz()">Submit Quiz</button>
+      </div>
+    </section>
+
+    <section id="resultPage" class="quiz-box hide">
+      <h1>Quiz Completed!</h1>
+      <h2 id="scoreText">0 / 4</h2>
+      <p id="percentageText"></p>
+      <div class="result-details"><p id="correctText"></p><p id="wrongText"></p></div>
+      <h3>Answer Review</h3>
+      <div id="answerReview"></div>
+      <button class="quiz-button" type="button" onclick="restartQuiz()">Try Another Subject</button>
+      <a href="progress.html" class="quiz-button secondary-button" style="text-decoration:none;display:inline-block;">View Progress</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+  <div class="footer-content">
+    <div>
+      <h3><i class="fas fa-graduation-cap"></i> Smart Education</h3>
+      <p>Courses, study materials, quizzes and<br>progress tracking in one place.</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="courses.html">Courses</a>
+      <a href="materials.html">Materials</a>
+      <a href="quiz.html">Quizzes</a>
+      <a href="progress.html">Progress</a>
+    </div>
+    <div>
+      <h3>Project</h3>
+      <a href="about.html">About</a>
+      <a href="index.html#faq">Common Questions</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Smart Education. College final project by a team of 6.</p>
+    <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Top ↑</button>
+  </div>
+</footer>
+
+  <script src="quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Smart Education</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="home.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<header class="navbar">
+  <a class="logo" href="index.html"><i class="fas fa-graduation-cap"></i><span>Smart Education</span></a>
+  <nav aria-label="Main navigation">
+    <a href="index.html" class="active">Home</a>
+    <a href="about.html">About</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="courses.html">Courses</a>
+    <a href="materials.html">Materials</a>
+    <a href="quiz.html">Quizzes</a>
+    <a href="progress.html">Progress</a>
+  </nav>
+</header>
+
+<section class="home-hero">
+  <div class="home-hero-grid">
+    <div>
+      <h1>Study smarter, one step at a time</h1>
+      <p class="home-lead">Smart Education brings your courses, notes, quizzes and progress together, so you always know what to do next.</p>
+      <div class="home-actions">
+        <a class="home-btn-primary" href="courses.html">Browse courses</a>
+        <a class="home-btn-light" href="dashboard.html">Go to dashboard</a>
+      </div>
+    </div>
+    <div class="home-path">
+      <h2>How a study session works</h2>
+      <div class="home-steps" role="tablist" aria-label="Study steps">
+        <button class="home-step" type="button" role="tab" aria-selected="true"><span>1</span>Learn</button>
+        <button class="home-step" type="button" role="tab" aria-selected="false"><span>2</span>Revise</button>
+        <button class="home-step" type="button" role="tab" aria-selected="false"><span>3</span>Quiz</button>
+        <button class="home-step" type="button" role="tab" aria-selected="false"><span>4</span>Track</button>
+      </div>
+      <div class="home-panel" id="homePathPanel">
+        <h3>Learn a lesson</h3>
+        <p>Pick a course and work through it one lesson at a time.</p>
+        <a href="courses.html">Open courses</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+  <section class="section" id="modules">
+    <h2>Everything you need to study</h2>
+    <p class="subtitle">Choose where you want to start.</p>
+    <div class="home-modules">
+      <a class="home-card" href="dashboard.html">
+        <i class="fas fa-th-large"></i>
+        <h3>Student Dashboard</h3>
+        <p>Your courses, tasks and updates at a glance.</p>
+        <span>Open dashboard</span>
+      </a>
+      <a class="home-card" href="courses.html">
+        <i class="fas fa-laptop-code"></i>
+        <h3>Online Learning</h3>
+        <p>Browse courses and study lesson by lesson.</p>
+        <span>Open courses</span>
+      </a>
+      <a class="home-card" href="materials.html">
+        <i class="fas fa-book-open"></i>
+        <h3>Study Materials</h3>
+        <p>Notes and reference files, sorted by subject.</p>
+        <span>Open materials</span>
+      </a>
+      <a class="home-card" href="quiz.html">
+        <i class="fas fa-clipboard-check"></i>
+        <h3>Quiz &amp; Assessment</h3>
+        <p>Practise questions and check your understanding.</p>
+        <span>Open quizzes</span>
+      </a>
+      <a class="home-card" href="progress.html">
+        <i class="fas fa-chart-line"></i>
+        <h3>Progress &amp; Performance</h3>
+        <p>Review your results and see where to improve.</p>
+        <span>Open progress</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="home-about-grid">
+      <div>
+        <h2>About the project</h2>
+        <p>Smart Education is a frontend project built by six students using HTML, CSS and JavaScript. Its aim is to give learners one simple, consistent place to study on a phone, tablet or computer.</p>
+      </div>
+      <div id="faq">
+        <h2>Common questions</h2>
+        <details class="faq-item">
+          <summary>Does it work on mobile? <span>+</span></summary>
+          <p>Yes. The layout adjusts to phones, tablets and desktops.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do I need an account? <span>+</span></summary>
+          <p>No. This is a frontend demonstration, so there is no sign-in.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Are all the modules ready? <span>+</span></summary>
+          <p>Courses, dashboard, study materials, quizzes, and progress tracking are integrated and ready to use.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="home-cta">
+      <div>
+        <h2>Ready for your first lesson?</h2>
+        <p>Start with a course, then test what you learned.</p>
+      </div>
+      <a class="home-btn-primary" href="courses.html">Browse courses</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-content">
+    <div>
+      <h3><i class="fas fa-graduation-cap"></i> Smart Education</h3>
+      <p>Courses, study materials, quizzes and<br>progress tracking in one place.</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="courses.html">Courses</a>
+      <a href="materials.html">Materials</a>
+      <a href="quiz.html">Quizzes</a>
+      <a href="progress.html">Progress</a>
+    </div>
+    <div>
+      <h3>Project</h3>
+      <a href="about.html">About</a>
+      <a href="index.html#faq">Common Questions</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Smart Education. College final project by a team of 6.</p>
+    <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Top ↑</button>
+  </div>
+</footer>
+<script>
+  (function () {
+    const steps = document.querySelectorAll(".home-step");
+    const panel = document.getElementById("homePathPanel");
+    const data = [
+      { title: "Learn a lesson", text: "Pick a course and work through it one lesson at a time.", href: "courses.html", label: "Open courses" },
+      { title: "Revise with notes", text: "Find notes and reference files for the topic you just studied.", href: "materials.html", label: "Open materials" },
+      { title: "Test yourself", text: "Take a short quiz to see what you remember.", href: "quiz.html", label: "Open quizzes" },
+      { title: "Check your progress", text: "See your results and decide what to study next.", href: "progress.html", label: "Open progress" }
+    ];
+    steps.forEach((btn, idx) => {
+      btn.addEventListener("click", () => {
+        steps.forEach(s => s.setAttribute("aria-selected", s === btn ? "true" : "false"));
+        const item = data[idx];
+        panel.innerHTML = "<h3>" + item.title + "</h3><p>" + item.text + "</p><a href=\"" + item.href + "\">" + item.label + "</a>";
+      });
+    });
+  })();
+</script>
+</body>
+</html>
