@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | Smart Education</title>
+  <link rel="stylesheet" href="login.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<main class="auth-wrap">
+  <section class="auth-card">
+    <a class="auth-logo" href="home.html" aria-label="Smart Education">
+      <i class="fas fa-graduation-cap"></i>
+      <span>Smart Education</span>
+    </a>
+    <h1>Create account</h1>
+    <p class="auth-sub">Please enter your details.</p>
+
+    <form id="signupForm">
+      <div class="auth-field">
+        <label for="signupName">Name</label>
+        <input type="text" id="signupName" placeholder="Enter your name" required>
+      </div>
+      <div class="auth-field">
+        <label for="signupEmail">Email</label>
+        <input type="email" id="signupEmail" placeholder="Enter your email" required>
+      </div>
+      <div class="auth-field">
+        <label for="signupPassword">Password</label>
+        <input type="password" id="signupPassword" placeholder="Create a password" required>
+      </div>
+      <button type="submit" class="auth-btn">Create Account</button>
+    </form>
+
+    <p class="auth-status" id="signupStatus" aria-live="polite"></p>
+
+    <p class="auth-footer-text">
+      Already have an account? <a href="login.html">Login</a>
+    </p>
+  </section>
+</main>
+<script>
+  (function () {
+    const PROFILE_KEY = "smartEducationStudentProfile";
+    const ACCOUNTS_KEY = "smartEducationAccounts";
+    const form = document.getElementById("signupForm");
+    const statusEl = document.getElementById("signupStatus");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("signupName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim();
+      const password = document.getElementById("signupPassword").value;
+
+      const accounts = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "[]");
+      const idx = accounts.findIndex(function (acc) {
+        return acc.email && acc.email.toLowerCase() === email.toLowerCase();
+      });
+      const record = { name: name, email: email, password: password };
+      if (idx >= 0) accounts[idx] = record;
+      else accounts.push(record);
+      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+
+      const existing = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(Object.assign({}, existing, {
+        name: name,
+        email: email
+      })));
+
+      statusEl.textContent = "Account created. Redirecting to Login...";
+      window.location.href = "login.html";
+    });
+  })();
+</script>
+</body>
+</html>

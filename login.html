@@ -3,28 +3,21 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login | Smart Education</title>
-  <link rel="stylesheet" href="dashboard.css">
   <link rel="stylesheet" href="login.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
-<header class="navbar">
-  <a class="logo" href="home.html"><i class="fas fa-graduation-cap"></i><span>Smart Education</span></a>
-  <nav aria-label="Main navigation">
-    <a href="login.html" class="active nav-auth-btn">Login</a>
-  </nav>
-</header>
 <main class="auth-wrap">
   <section class="auth-card">
-    <h1>Login</h1>
-    <p class="auth-sub">Enter your details to continue to Home.</p>
+    <a class="auth-logo" href="home.html" aria-label="Smart Education">
+      <i class="fas fa-graduation-cap"></i>
+      <span>Smart Education</span>
+    </a>
+    <h1>Welcome back</h1>
+    <p class="auth-sub">Please enter your details.</p>
 
     <form id="loginForm">
-      <div class="auth-field">
-        <label for="loginName">Name</label>
-        <input type="text" id="loginName" placeholder="Enter your name" required>
-      </div>
       <div class="auth-field">
         <label for="loginEmail">Email</label>
         <input type="email" id="loginEmail" placeholder="Enter your email" required>
@@ -33,31 +26,87 @@
         <label for="loginPassword">Password</label>
         <input type="password" id="loginPassword" placeholder="Enter your password" required>
       </div>
-      <button type="submit" class="auth-btn">Login</button>
+
+      <div class="auth-options">
+        <label class="auth-check">
+          <input type="checkbox" id="rememberMe">
+          <span>Remember me</span>
+        </label>
+        <button type="button" class="auth-link-btn" id="forgotPasswordBtn">Forgot Password</button>
+      </div>
+
+      <button type="submit" class="auth-btn">Submit</button>
     </form>
 
     <p class="auth-status" id="authStatus" aria-live="polite"></p>
+
+    <p class="auth-footer-text">
+      Don't have account? <a href="signup.html">Create account</a>
+    </p>
   </section>
 </main>
 <script>
   (function () {
     const PROFILE_KEY = "smartEducationStudentProfile";
     const AUTH_KEY = "smartEducationAuthUser";
+    const ACCOUNTS_KEY = "smartEducationAccounts";
+    const REMEMBER_KEY = "smartEducationRememberEmail";
+
     const form = document.getElementById("loginForm");
+    const emailInput = document.getElementById("loginEmail");
+    const passwordInput = document.getElementById("loginPassword");
+    const rememberCheckbox = document.getElementById("rememberMe");
+    const forgotBtn = document.getElementById("forgotPasswordBtn");
     const statusEl = document.getElementById("authStatus");
+
+    const savedEmail = localStorage.getItem(REMEMBER_KEY);
+    if (savedEmail) {
+      emailInput.value = savedEmail;
+      rememberCheckbox.checked = true;
+    }
+
+    forgotBtn.addEventListener("click", function () {
+      const email = emailInput.value.trim();
+      if (!email) {
+        statusEl.style.color = "#4B5563";
+        statusEl.textContent = "Enter your email above first to reset your password.";
+        emailInput.focus();
+        return;
+      }
+      statusEl.style.color = "#15803D";
+      statusEl.textContent = "Password reset instructions sent to " + email + ".";
+    });
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      const name = document.getElementById("loginName").value.trim();
-      const email = document.getElementById("loginEmail").value.trim();
-      localStorage.setItem(AUTH_KEY, JSON.stringify({ name: name, email: email, loggedIn: true }));
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      if (rememberCheckbox.checked) {
+        localStorage.setItem(REMEMBER_KEY, email);
+      } else {
+        localStorage.removeItem(REMEMBER_KEY);
+      }
+
+      const accounts = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "[]");
+      const matched = accounts.find(function (acc) {
+        return acc.email && acc.email.toLowerCase() === email.toLowerCase();
+      });
+
+      const derivedName = (matched && matched.name) ? matched.name : email.split("@")[0];
+      localStorage.setItem(AUTH_KEY, JSON.stringify({
+        name: derivedName,
+        email: email,
+        loggedIn: true
+      }));
 
       const existing = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
       localStorage.setItem(PROFILE_KEY, JSON.stringify(Object.assign({}, existing, {
-        name: name || existing.name || "",
+        name: existing.name || derivedName,
         email: email
       })));
 
+      statusEl.style.color = "#7C3AED";
       statusEl.textContent = "Redirecting to Home...";
       window.location.href = "home.html";
     });

@@ -73,5 +73,16 @@
     <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Top ↑</button>
   </div>
 </footer>
+<script>
+  (function () {
+    document.querySelectorAll('a[href="logout.html"]').forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        e.preventDefault();
+        localStorage.removeItem("smartEducationAuthUser");
+        window.location.href = "login.html";
+      });
+    });
+  })();
+</script>
 </body>
 </html>

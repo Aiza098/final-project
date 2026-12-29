@@ -88,27 +88,24 @@
   </section>
 
   <section class="section" id="about">
-    <div class="home-about-grid">
-      <div>
-        <h2>About the project</h2>
-        <p>Smart Education is a frontend project built by six students using HTML, CSS and JavaScript. Its aim is to give learners one simple, consistent place to study on a phone, tablet or computer.</p>
-      </div>
-      <div id="faq">
-        <h2>Common questions</h2>
-        <details class="faq-item">
-          <summary>Does it work on mobile? <span>+</span></summary>
-          <p>Yes. The layout adjusts to phones, tablets and desktops.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Do I need an account? <span>+</span></summary>
-          <p>No. This is a frontend demonstration, so there is no sign-in.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Are all the modules ready? <span>+</span></summary>
-          <p>Courses, dashboard, study materials, quizzes, and progress tracking are integrated and ready to use.</p>
-        </details>
-      </div>
-    </div>
+    <h2>About the project</h2>
+    <p class="subtitle">Smart Education is a frontend project built by six students using HTML, CSS and JavaScript. Its aim is to give learners one simple, consistent place to study on a phone, tablet or computer.</p>
+  </section>
+
+  <section class="section" id="faq">
+    <h2>Common Questions</h2>
+    <details class="faq-item">
+      <summary>Does it work on mobile? <span>+</span></summary>
+      <p>Yes. The layout adjusts to phones, tablets and desktops.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Do I need an account? <span>+</span></summary>
+      <p>No. This is a frontend demonstration, so there is no sign-in.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Are all the modules ready? <span>+</span></summary>
+      <p>Courses, dashboard, study materials, quizzes, and progress tracking are integrated and ready to use.</p>
+    </details>
   </section>
 
   <section class="section">
@@ -165,6 +162,17 @@
         steps.forEach(s => s.setAttribute("aria-selected", s === btn ? "true" : "false"));
         const item = data[idx];
         panel.innerHTML = "<h3>" + item.title + "</h3><p>" + item.text + "</p><a href=\"" + item.href + "\">" + item.label + "</a>";
+      });
+    });
+  })();
+</script>
+<script>
+  (function () {
+    document.querySelectorAll('a[href="logout.html"]').forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        e.preventDefault();
+        localStorage.removeItem("smartEducationAuthUser");
+        window.location.href = "login.html";
       });
     });
   })();
