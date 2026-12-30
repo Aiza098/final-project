@@ -11,10 +11,10 @@
 <body>
 <main class="auth-wrap">
   <section class="auth-card">
-    <a class="auth-logo" href="home.html" aria-label="Smart Education">
+    <div class="auth-logo" aria-label="Smart Education">
       <i class="fas fa-graduation-cap"></i>
       <span>Smart Education</span>
-    </a>
+    </div>
     <h1>Welcome back</h1>
     <p class="auth-sub">Please enter your details.</p>
 
@@ -59,7 +59,7 @@
     const AUTH_KEY = "smartEducationAuthUser";
     const ACCOUNTS_KEY = "smartEducationAccounts";
     const REMEMBER_KEY = "smartEducationRememberEmail";
-    const GMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+    const GMAIL_REGEX = /^(?!.*\.\.)[a-zA-Z0-9](?:[a-zA-Z0-9._%+-]{4,28}[a-zA-Z0-9])?@gmail\.com$/;
 
     const form = document.getElementById("loginForm");
     const emailInput = document.getElementById("loginEmail");
@@ -172,34 +172,36 @@
       const email = emailInput.value.trim().toLowerCase();
       const password = passwordInput.value;
       const emailValid = Boolean(email) && GMAIL_REGEX.test(email);
-      const passwordValid = Boolean(password.trim());
 
       if (!emailValid) {
         emailErrorEl.textContent = "Please enter a valid Gmail address (example@gmail.com).";
-      }
-
-      const accounts = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "[]");
-      const matchedAccount = accounts.find(function (acc) {
-        return acc.email && acc.email.toLowerCase() === email;
-      });
-      const matched = matchedAccount && matchedAccount.password === password;
-
-      if (!emailValid && !passwordValid) {
-        passwordErrorEl.textContent = "Incorrect password.";
         setStatus("Incorrect email or password.", true);
-        return;
-      }
-
-      if (!emailValid) {
         emailInput.focus();
         return;
       }
 
-      if (!matched) {
-        passwordErrorEl.textContent = "Incorrect password.";
-        if (!matchedAccount) {
-          setStatus("Incorrect email or password.", true);
-        }
+      if (!password.trim()) {
+        passwordErrorEl.textContent = "Please enter your password.";
+        setStatus("Incorrect email or password.", true);
+        passwordInput.focus();
+        return;
+      }
+
+      let accounts = [];
+      try {
+        const storedAccounts = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "[]");
+        accounts = Array.isArray(storedAccounts) ? storedAccounts : [];
+      } catch (error) {
+        accounts = [];
+      }
+      const matchedAccount = accounts.find(function (acc) {
+        return acc && typeof acc.email === "string" &&
+          acc.email.toLowerCase() === email && acc.password === password;
+      });
+
+      if (!matchedAccount) {
+        setStatus("Incorrect email or password.", true);
+        passwordErrorEl.textContent = "Please check your email and password.";
         return;
       }
 

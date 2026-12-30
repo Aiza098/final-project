@@ -11,10 +11,10 @@
 <body>
 <main class="auth-wrap">
   <section class="auth-card">
-    <a class="auth-logo" href="home.html" aria-label="Smart Education">
+    <div class="auth-logo" aria-label="Smart Education">
       <i class="fas fa-graduation-cap"></i>
       <span>Smart Education</span>
-    </a>
+    </div>
     <h1>Create account</h1>
     <p class="auth-sub">Please enter your details.</p>
 
@@ -63,7 +63,7 @@
   (function () {
     const PROFILE_KEY = "smartEducationStudentProfile";
     const ACCOUNTS_KEY = "smartEducationAccounts";
-    const GMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+    const GMAIL_REGEX = /^(?!.*\.\.)[a-zA-Z0-9](?:[a-zA-Z0-9._%+-]{4,28}[a-zA-Z0-9])?@gmail\.com$/;
     const form = document.getElementById("signupForm");
     const statusEl = document.getElementById("signupStatus");
     const nameErr = document.getElementById("signupNameError");

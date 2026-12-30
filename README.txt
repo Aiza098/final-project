@@ -2,6 +2,7 @@ Smart Education (Flat Structure v10)
 ======================================
 
 Flow:
-1. index.html -> login.html (Enter your name, Enter your email, Enter your password)
-2. Login -> home.html (Home page with purple Logout button in navbar)
-3. Logout -> logout.html -> login.html
+1. index.html -> home.html (Home page opens first)
+2. Create Account -> signup.html (name, Gmail address, password and confirm password)
+3. Login -> home.html (only after a registered Gmail address and matching password are entered)
+4. Logout -> logout.html -> login.html
