@@ -100,12 +100,17 @@ function renderCourses() {
   const q = (searchInput?.value || "").trim().toLowerCase();
   const filtered = OL_COURSES.filter((c) => {
     const matchCat = activeCategory === "All" || c.category === activeCategory;
-    const matchText = !q || `${c.title} ${c.category} ${c.instructor}`.toLowerCase().includes(q);
+    const lessonsText = Array.isArray(c.lessons) ? c.lessons.map(l => `${l.title} ${l.content}`).join(" ") : "";
+    const matchText = !q || `${c.title} ${c.category} ${c.instructor} ${c.desc} ${lessonsText}`.toLowerCase().includes(q);
     return matchCat && matchText;
   });
 
   if (countEl) countEl.textContent = `Showing ${filtered.length} of ${OL_COURSES.length} courses`;
   if (!grid) return;
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="ol-card" style="grid-column:1/-1;text-align:center;"><div class="ol-card-body"><h3 class="ol-card-title">No matching courses found</h3><p class="ol-card-desc">Try searching for another keyword or clearing the category filter.</p></div></div>`;
+    return;
+  }
 
   grid.innerHTML = filtered.map((c) => {
     const isEnrolled = enrolledIds.has(c.id);

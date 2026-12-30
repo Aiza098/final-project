@@ -3,99 +3,123 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quizzes | Smart Education</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="dashboard.css">
   <link rel="stylesheet" href="quiz.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237C3AED'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='34' fill='white'%3ES%3C/text%3E%3C/svg%3E">
 </head>
 <body>
   <header class="navbar">
-  <a class="logo" href="home.html"><i class="fas fa-graduation-cap"></i><span>Smart Education</span></a>
-  <nav aria-label="Main navigation">
-    <a href="home.html">Home</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="courses.html">Courses</a>
-    <a href="materials.html">Materials</a>
-    <a href="quiz.html" class="active">Quizzes</a>
-    <a href="progress.html">Progress</a>
-    <a href="logout.html" class="nav-auth-btn">Logout</a>
-  </nav>
-</header>
+    <a class="logo" href="home.html"><i class="fas fa-graduation-cap"></i><span>Smart Education</span></a>
+    <nav aria-label="Main navigation">
+      <a href="home.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="courses.html">Courses</a>
+      <a href="materials.html">Materials</a>
+      <a href="quiz.html" class="active">Quizzes</a>
+      <a href="progress.html">Progress</a>
+      <a href="logout.html" class="nav-auth-btn">Logout</a>
+    </nav>
+  </header>
 
   <main class="quiz-container">
-    <section id="startPage" class="quiz-box">
+    <section class="quiz-box" id="startPage">
       <h1>Choose a Subject Quiz</h1>
       <p>Select your subject and test your understanding with topic-specific questions.</p>
-      <div style="margin:18px 0;">
-        <label for="subjectSelect" style="font-weight:600;color:#1e3a8a;display:block;margin-bottom:8px;">Subject</label>
-        <select id="subjectSelect" style="width:100%;padding:12px;border-radius:8px;border:1px solid #cbd5e1;font:inherit;">
+
+      <div class="quiz-subject-wrap">
+        <label for="subjectSelect">Subject</label>
+        <select id="subjectSelect">
           <option value="Web Dev">Web Development (HTML/CSS/JS)</option>
-          <option value="Data Science">Python for Data Science</option>
-          <option value="AI & ML">Machine Learning Essentials</option>
+          <option value="Data Science">Data Science (Python/Pandas)</option>
+          <option value="AI & ML">AI &amp; Machine Learning</option>
           <option value="Design">UI/UX Design Principles</option>
-          <option value="Programming">Problem Solving in C++</option>
+          <option value="Programming">Programming (C++)</option>
         </select>
       </div>
+
       <div class="quiz-info">
         <p><strong>Questions:</strong> 4</p>
         <p><strong>Time Limit:</strong> 60 Seconds</p>
       </div>
-      <button class="quiz-button" type="button" onclick="startQuiz()">Start Quiz</button>
+
+      <button type="button" class="quiz-button" onclick="startQuiz()">Start Quiz</button>
     </section>
 
-    <section id="quizPage" class="quiz-box hide" aria-live="polite">
-      <div class="quiz-top"><p id="questionNumber">Question 1 of 4</p><p id="timer">Time: 60 sec</p></div>
-      <div class="quiz-progress"><div id="progressBar"></div></div>
+    <section class="quiz-box hide" id="quizPage">
+      <div class="quiz-top">
+        <span id="questionNumber">Question 1 of 4</span>
+        <span id="timer">Time: 60 sec</span>
+      </div>
+      <div class="quiz-progress">
+        <div id="progressBar"></div>
+      </div>
       <h2 id="questionText"></h2>
       <div id="options"></div>
       <div class="quiz-button-group">
-        <button class="quiz-button secondary-button" id="previousButton" type="button" onclick="previousQuestion()">Previous</button>
-        <button class="quiz-button" type="button" onclick="nextQuestion()">Next</button>
-        <button class="quiz-button submit-button" type="button" onclick="submitQuiz()">Submit Quiz</button>
+        <button type="button" class="quiz-button secondary-button" id="previousButton" onclick="previousQuestion()">Previous</button>
+        <button type="button" class="quiz-button" onclick="nextQuestion()">Next</button>
+        <button type="button" class="quiz-button submit-button" onclick="submitQuiz()">Submit Quiz</button>
       </div>
     </section>
 
-    <section id="resultPage" class="quiz-box hide">
-      <h1>Quiz Completed!</h1>
-      <h2 id="scoreText">0 / 4</h2>
-      <p id="percentageText"></p>
-      <div class="result-details"><p id="correctText"></p><p id="wrongText"></p></div>
+    <section class="quiz-box hide" id="resultPage">
+      <h2>Quiz Results</h2>
+      <div id="scoreText">0 / 4</div>
+      <div class="result-details">
+        <p id="percentageText" style="margin:0 0 6px;color:#1E3A8A;font-weight:600;"></p>
+        <p id="correctText" style="margin:0 0 6px;color:#15803D;font-weight:600;"></p>
+        <p id="wrongText" style="margin:0;color:#DC2626;font-weight:600;"></p>
+      </div>
       <h3>Answer Review</h3>
       <div id="answerReview"></div>
-      <button class="quiz-button" type="button" onclick="restartQuiz()">Try Another Subject</button>
-      <a href="progress.html" class="quiz-button secondary-button" style="text-decoration:none;display:inline-block;">View Progress</a>
+      <div class="quiz-button-group">
+        <button type="button" class="quiz-button" onclick="restartQuiz()">Take Another Quiz</button>
+        <a href="progress.html" class="quiz-button secondary-button" style="text-decoration:none;display:inline-flex;align-items:center;">View Progress</a>
+      </div>
     </section>
   </main>
 
   <footer class="footer">
-  <div class="footer-content">
-    <div>
-      <h3><i class="fas fa-graduation-cap"></i> Smart Education</h3>
-      <p>Courses, study materials, quizzes and<br>progress tracking in one place.</p>
+    <div class="footer-content">
+      <div>
+        <h3><i class="fas fa-graduation-cap"></i> Smart Education</h3>
+        <p>Courses, study materials, quizzes and<br>progress tracking in one place.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="courses.html">Courses</a>
+        <a href="materials.html">Materials</a>
+        <a href="quiz.html">Quizzes</a>
+        <a href="progress.html">Progress</a>
+        <a href="logout.html">Logout</a>
+      </div>
+      <div>
+        <h3>Project</h3>
+        <a href="about.html">About</a>
+        <a href="home.html#faq">Common Questions</a>
+      </div>
     </div>
-    <div>
-      <h3>Explore</h3>
-      <a href="home.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="dashboard.html">Dashboard</a>
-      <a href="courses.html">Courses</a>
-      <a href="materials.html">Materials</a>
-      <a href="quiz.html">Quizzes</a>
-      <a href="progress.html">Progress</a>
-      <a href="logout.html">Logout</a>
+    <div class="footer-bottom">
+      <p>© 2026 Smart Education. College final project by a team of 6.</p>
+      <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Top ↑</button>
     </div>
-    <div>
-      <h3>Project</h3>
-      <a href="about.html">About</a>
-      <a href="home.html#faq">Common Questions</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© 2026 Smart Education. College final project by a team of 6.</p>
-    <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Top ↑</button>
-  </div>
-</footer>
+  </footer>
 
   <script src="quiz.js"></script>
+  <script>
+    (function () {
+      document.querySelectorAll('a[href="logout.html"]').forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          localStorage.removeItem("smartEducationAuthUser");
+          window.location.href = "login.html";
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

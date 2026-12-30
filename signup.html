@@ -6,6 +6,7 @@
   <link rel="stylesheet" href="login.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237C3AED'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='34' fill='white'%3ES%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <main class="auth-wrap">
@@ -17,49 +18,143 @@
     <h1>Create account</h1>
     <p class="auth-sub">Please enter your details.</p>
 
-    <form id="signupForm">
+    <form id="signupForm" novalidate>
       <div class="auth-field">
         <label for="signupName">Name</label>
         <input type="text" id="signupName" placeholder="Enter your name" required>
+        <p class="auth-field-error" id="signupNameError" aria-live="polite"></p>
       </div>
       <div class="auth-field">
         <label for="signupEmail">Email</label>
-        <input type="email" id="signupEmail" placeholder="Enter your email" required>
+        <input type="email" id="signupEmail" placeholder="example@gmail.com" required>
+        <p class="auth-field-error" id="signupEmailError" aria-live="polite"></p>
       </div>
       <div class="auth-field">
         <label for="signupPassword">Password</label>
-        <input type="password" id="signupPassword" placeholder="Create a password" required>
+        <div class="auth-password-wrap">
+          <input type="password" id="signupPassword" placeholder="Create a password" required>
+          <button type="button" class="auth-eye-btn" data-toggle-password="signupPassword" aria-label="Show or hide password">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+        <p class="auth-field-error" id="signupPasswordError" aria-live="polite"></p>
+      </div>
+      <div class="auth-field">
+        <label for="signupConfirmPassword">Confirm Password</label>
+        <div class="auth-password-wrap">
+          <input type="password" id="signupConfirmPassword" placeholder="Confirm your password" required>
+          <button type="button" class="auth-eye-btn" data-toggle-password="signupConfirmPassword" aria-label="Show or hide confirm password">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+        <p class="auth-field-error" id="signupConfirmError" aria-live="polite"></p>
       </div>
       <button type="submit" class="auth-btn">Create Account</button>
     </form>
 
-    <p class="auth-status" id="signupStatus" aria-live="polite"></p>
-
     <p class="auth-footer-text">
       Already have an account? <a href="login.html">Login</a>
     </p>
+
+    <p class="auth-status" id="signupStatus" aria-live="polite"></p>
   </section>
 </main>
 <script>
   (function () {
     const PROFILE_KEY = "smartEducationStudentProfile";
     const ACCOUNTS_KEY = "smartEducationAccounts";
+    const GMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
     const form = document.getElementById("signupForm");
     const statusEl = document.getElementById("signupStatus");
+    const nameErr = document.getElementById("signupNameError");
+    const emailErr = document.getElementById("signupEmailError");
+    const passErr = document.getElementById("signupPasswordError");
+    const confirmErr = document.getElementById("signupConfirmError");
+
+    function clearErrors() {
+      nameErr.textContent = "";
+      emailErr.textContent = "";
+      passErr.textContent = "";
+      confirmErr.textContent = "";
+      statusEl.textContent = "";
+      statusEl.classList.remove("auth-error");
+    }
+
+    document.querySelectorAll("[data-toggle-password]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const targetId = btn.getAttribute("data-toggle-password");
+        const input = document.getElementById(targetId);
+        const icon = btn.querySelector("i");
+        if (!input) return;
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        if (icon) {
+          icon.classList.toggle("fa-eye", !show);
+          icon.classList.toggle("fa-eye-slash", show);
+        }
+      });
+    });
+
+    const emailInputEl = document.getElementById("signupEmail");
+    const DISALLOWED_EMAIL_CHARS = /[^a-zA-Z0-9._%+@-]/;
+    const MULTI_AT_REGEX = /@.*@/;
+    emailInputEl.addEventListener("input", function () {
+      const v = emailInputEl.value.trim().toLowerCase();
+      if (!v) { emailErr.textContent = ""; return; }
+      if (DISALLOWED_EMAIL_CHARS.test(v) || MULTI_AT_REGEX.test(v)) {
+        emailErr.textContent = "Please enter a valid Gmail address (example@gmail.com).";
+        return;
+      }
+      if (v.includes("@") && !v.endsWith("@gmail.com") && "gmail.com".indexOf(v.split("@")[1]) !== 0) {
+        emailErr.textContent = "Please enter a valid Gmail address (example@gmail.com).";
+        return;
+      }
+      emailErr.textContent = "";
+    });
+    emailInputEl.addEventListener("blur", function () {
+      const v = emailInputEl.value.trim().toLowerCase();
+      if (!v) { emailErr.textContent = ""; return; }
+      emailErr.textContent = GMAIL_REGEX.test(v) ? "" : "Please enter a valid Gmail address (example@gmail.com).";
+    });
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      clearErrors();
+
       const name = document.getElementById("signupName").value.trim();
-      const email = document.getElementById("signupEmail").value.trim();
+      const email = document.getElementById("signupEmail").value.trim().toLowerCase();
       const password = document.getElementById("signupPassword").value;
+      const confirmPassword = document.getElementById("signupConfirmPassword").value;
+      let hasError = false;
+
+      if (!name) {
+        nameErr.textContent = "Please enter your name.";
+        hasError = true;
+      }
+      if (!GMAIL_REGEX.test(email)) {
+        emailErr.textContent = "Please enter a valid Gmail address (example@gmail.com).";
+        hasError = true;
+      }
+      if (!password.trim()) {
+        passErr.textContent = "Please enter a password.";
+        hasError = true;
+      }
+      if (password !== confirmPassword) {
+        confirmErr.textContent = "Passwords do not match.";
+        hasError = true;
+      }
+      if (hasError) return;
 
       const accounts = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "[]");
-      const idx = accounts.findIndex(function (acc) {
-        return acc.email && acc.email.toLowerCase() === email.toLowerCase();
+      const exists = accounts.some(function (acc) {
+        return acc.email && acc.email.toLowerCase() === email;
       });
-      const record = { name: name, email: email, password: password };
-      if (idx >= 0) accounts[idx] = record;
-      else accounts.push(record);
+      if (exists) {
+        emailErr.textContent = "An account with this Gmail already exists. Please login.";
+        return;
+      }
+
+      accounts.push({ name: name, email: email, password: password });
       localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
 
       const existing = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
@@ -68,6 +163,7 @@
         email: email
       })));
 
+      statusEl.style.color = "#7C3AED";
       statusEl.textContent = "Account created. Redirecting to Login...";
       window.location.href = "login.html";
     });

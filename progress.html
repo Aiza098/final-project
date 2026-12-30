@@ -141,7 +141,7 @@
 
         const qDiv = document.getElementById('pQuizHistory');
         if (quizzes.length === 0) {
-          qDiv.innerHTML = `<p>No quizzes attempted yet. Visit the <a href="quiz.html" style="color:#7C3AED;font-weight:600;">Quizzes</a> page to take your first quiz!</p>`;
+          qDiv.innerHTML = `<p>No quizzes attempted yet. Visit the <a href="quiz.html" style="color:#7C3AED;font-weight:600;text-decoration:none;">Quizzes</a> page to take your first quiz!</p>`;
         } else {
           qDiv.innerHTML = quizzes.slice().reverse().map(q => {
             const name = q.name || 'Subject Quiz';
@@ -154,6 +154,7 @@
       }
 
       document.getElementById('resetProgressBtn').addEventListener('click', function () {
+        if (!window.confirm('Are you sure you want to reset all enrolled courses and quiz history?')) return;
         localStorage.removeItem('ol_enrolled');
         localStorage.removeItem('se_lesson_progress');
         localStorage.removeItem('quizHistory');

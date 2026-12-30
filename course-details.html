@@ -32,7 +32,8 @@
     </section>
 
     <section class="ol-container">
-      <div style="display:grid;grid-template-columns:2fr 1fr;gap:22px;align-items:start;">
+      <style>.course-details-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:22px;align-items:start;}@media(max-width:820px){.course-details-grid{grid-template-columns:1fr;}}</style>
+      <div class="course-details-grid">
         <div class="ol-card">
           <div class="ol-card-body">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">

@@ -102,8 +102,10 @@ function submitQuiz() {
   reviewDiv.innerHTML = "";
   questions.forEach((q, i) => {
     let ua = selectedAnswers[i], ca = q.answer;
-    let div = document.createElement("div"); div.className = "review-item";
-    div.innerHTML = `<p><strong>Q${i+1}:</strong> ${q.question}</p><p>Your Answer: ${ua === undefined ? "Not Answered" : q.options[ua]}</p><p>Correct Answer: ${q.options[ca]}</p><p class="${ua === ca ? "correct" : "wrong"}">${ua === ca ? "Correct" : "Incorrect"}</p>`;
+    const isCorrect = ua === ca;
+    let div = document.createElement("div");
+    div.className = "review-item " + (isCorrect ? "review-correct" : "review-wrong");
+    div.innerHTML = `<p><strong>Q${i+1}:</strong> ${q.question}</p><p>Your Answer: ${ua === undefined ? "Not Answered" : q.options[ua]}</p><p>Correct Answer: ${q.options[ca]}</p><p class="${isCorrect ? "correct" : "wrong"}">${isCorrect ? "Correct" : "Incorrect"}</p>`;
     if (ua === ca) { score++; correctCount++; } else wrongCount++;
     reviewDiv.appendChild(div);
   });

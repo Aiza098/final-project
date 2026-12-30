@@ -6,6 +6,7 @@
   <link rel="stylesheet" href="login.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237C3AED'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='34' fill='white'%3ES%3C/text%3E%3C/svg%3E">
 </head>
 <body>
 <main class="auth-wrap">
@@ -17,14 +18,21 @@
     <h1>Welcome back</h1>
     <p class="auth-sub">Please enter your details.</p>
 
-    <form id="loginForm">
+    <form id="loginForm" novalidate>
       <div class="auth-field">
         <label for="loginEmail">Email</label>
-        <input type="email" id="loginEmail" placeholder="Enter your email" required>
+        <input type="email" id="loginEmail" placeholder="example@gmail.com" required>
+        <p class="auth-field-error" id="loginEmailError" aria-live="polite"></p>
       </div>
       <div class="auth-field">
         <label for="loginPassword">Password</label>
-        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+        <div class="auth-password-wrap">
+          <input type="password" id="loginPassword" placeholder="Enter your password" required>
+          <button type="button" class="auth-eye-btn" data-toggle-password="loginPassword" aria-label="Show or hide password">
+            <i class="fas fa-eye"></i>
+          </button>
+        </div>
+        <p class="auth-field-error" id="loginPasswordError" aria-live="polite"></p>
       </div>
 
       <div class="auth-options">
@@ -38,11 +46,11 @@
       <button type="submit" class="auth-btn">Submit</button>
     </form>
 
-    <p class="auth-status" id="authStatus" aria-live="polite"></p>
-
     <p class="auth-footer-text">
       Don't have account? <a href="signup.html">Create account</a>
     </p>
+
+    <p class="auth-status" id="authStatus" aria-live="polite"></p>
   </section>
 </main>
 <script>
@@ -51,13 +59,94 @@
     const AUTH_KEY = "smartEducationAuthUser";
     const ACCOUNTS_KEY = "smartEducationAccounts";
     const REMEMBER_KEY = "smartEducationRememberEmail";
+    const GMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
 
     const form = document.getElementById("loginForm");
     const emailInput = document.getElementById("loginEmail");
     const passwordInput = document.getElementById("loginPassword");
+    const emailErrorEl = document.getElementById("loginEmailError");
+    const passwordErrorEl = document.getElementById("loginPasswordError");
     const rememberCheckbox = document.getElementById("rememberMe");
     const forgotBtn = document.getElementById("forgotPasswordBtn");
     const statusEl = document.getElementById("authStatus");
+
+    function clearFieldErrors() {
+      emailErrorEl.textContent = "";
+      passwordErrorEl.textContent = "";
+      statusEl.textContent = "";
+      statusEl.classList.remove("auth-error");
+    }
+
+    function setStatus(message, isError) {
+      statusEl.classList.toggle("auth-error", Boolean(isError));
+      statusEl.style.color = isError ? "#DC2626" : "#7C3AED";
+      statusEl.textContent = message;
+    }
+
+    const DISALLOWED_EMAIL_CHARS = /[^a-zA-Z0-9._%+@-]/;
+    const MULTI_AT_REGEX = /@.*@/;
+
+    function hasInvalidEmailChars(val) {
+      return DISALLOWED_EMAIL_CHARS.test(val) || MULTI_AT_REGEX.test(val);
+    }
+
+    function validateEmailLive() {
+      const val = emailInput.value.trim().toLowerCase();
+      if (!val) {
+        emailErrorEl.textContent = "";
+        return false;
+      }
+      if (hasInvalidEmailChars(val)) {
+        emailErrorEl.textContent = "Please enter a valid Gmail address (example@gmail.com).";
+        return false;
+      }
+      if (val.includes("@") && !val.endsWith("@gmail.com") && "gmail.com".indexOf(val.split("@")[1]) !== 0) {
+        emailErrorEl.textContent = "Please enter a valid Gmail address (example@gmail.com).";
+        return false;
+      }
+      emailErrorEl.textContent = "";
+      return GMAIL_REGEX.test(val);
+    }
+
+    emailInput.addEventListener("input", function () {
+      statusEl.textContent = "";
+      statusEl.classList.remove("auth-error");
+      validateEmailLive();
+    });
+
+    emailInput.addEventListener("blur", function () {
+      const val = emailInput.value.trim().toLowerCase();
+      if (!val) {
+        emailErrorEl.textContent = "";
+        return;
+      }
+      if (!GMAIL_REGEX.test(val)) {
+        emailErrorEl.textContent = "Please enter a valid Gmail address (example@gmail.com).";
+      } else {
+        emailErrorEl.textContent = "";
+      }
+    });
+
+    passwordInput.addEventListener("input", function () {
+      passwordErrorEl.textContent = "";
+      statusEl.textContent = "";
+      statusEl.classList.remove("auth-error");
+    });
+
+    document.querySelectorAll("[data-toggle-password]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const targetId = btn.getAttribute("data-toggle-password");
+        const input = document.getElementById(targetId);
+        const icon = btn.querySelector("i");
+        if (!input) return;
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        if (icon) {
+          icon.classList.toggle("fa-eye", !show);
+          icon.classList.toggle("fa-eye-slash", show);
+        }
+      });
+    });
 
     const savedEmail = localStorage.getItem(REMEMBER_KEY);
     if (savedEmail) {
@@ -66,21 +155,53 @@
     }
 
     forgotBtn.addEventListener("click", function () {
-      const email = emailInput.value.trim();
-      if (!email) {
-        statusEl.style.color = "#4B5563";
-        statusEl.textContent = "Enter your email above first to reset your password.";
+      clearFieldErrors();
+      const email = emailInput.value.trim().toLowerCase();
+      if (!email || !GMAIL_REGEX.test(email)) {
+        emailErrorEl.textContent = "Please enter a valid Gmail address (example@gmail.com).";
         emailInput.focus();
         return;
       }
-      statusEl.style.color = "#15803D";
-      statusEl.textContent = "Password reset instructions sent to " + email + ".";
+      setStatus("Password reset instructions sent to " + email + ".", false);
     });
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      const email = emailInput.value.trim();
+      clearFieldErrors();
+
+      const email = emailInput.value.trim().toLowerCase();
       const password = passwordInput.value;
+      const emailValid = Boolean(email) && GMAIL_REGEX.test(email);
+      const passwordValid = Boolean(password.trim());
+
+      if (!emailValid) {
+        emailErrorEl.textContent = "Please enter a valid Gmail address (example@gmail.com).";
+      }
+
+      const accounts = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "[]");
+      const matchedAccount = accounts.find(function (acc) {
+        return acc.email && acc.email.toLowerCase() === email;
+      });
+      const matched = matchedAccount && matchedAccount.password === password;
+
+      if (!emailValid && !passwordValid) {
+        passwordErrorEl.textContent = "Incorrect password.";
+        setStatus("Incorrect email or password.", true);
+        return;
+      }
+
+      if (!emailValid) {
+        emailInput.focus();
+        return;
+      }
+
+      if (!matched) {
+        passwordErrorEl.textContent = "Incorrect password.";
+        if (!matchedAccount) {
+          setStatus("Incorrect email or password.", true);
+        }
+        return;
+      }
 
       if (rememberCheckbox.checked) {
         localStorage.setItem(REMEMBER_KEY, email);
@@ -88,12 +209,7 @@
         localStorage.removeItem(REMEMBER_KEY);
       }
 
-      const accounts = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || "[]");
-      const matched = accounts.find(function (acc) {
-        return acc.email && acc.email.toLowerCase() === email.toLowerCase();
-      });
-
-      const derivedName = (matched && matched.name) ? matched.name : email.split("@")[0];
+      const derivedName = matchedAccount.name || email.split("@")[0];
       localStorage.setItem(AUTH_KEY, JSON.stringify({
         name: derivedName,
         email: email,
@@ -106,8 +222,7 @@
         email: email
       })));
 
-      statusEl.style.color = "#7C3AED";
-      statusEl.textContent = "Redirecting to Home...";
+      setStatus("Redirecting to Home...", false);
       window.location.href = "home.html";
     });
   })();
