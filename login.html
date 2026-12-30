@@ -224,8 +224,12 @@
         email: email
       })));
 
-      setStatus("Redirecting to Home...", false);
-      window.location.href = "home.html";
+      setStatus("Login successful. Redirecting...", false);
+      const requested = new URLSearchParams(window.location.search).get("next");
+      const allowedNext = ["dashboard.html", "courses.html", "materials.html", "progress.html"];
+      window.location.href = requested && allowedNext.includes(requested.split(/[?#]/)[0])
+        ? requested
+        : "home.html";
     });
   })();
 </script>
